@@ -78,6 +78,12 @@ window.__DATA = {"strategies": [{"id": "0050|S1", "asset": "0050", "strategy": "
 .bt .tag { display: inline-block; margin-right: 6px; padding: 0 6px; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); color: var(--color-fg-muted); }
 .bt details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
 .bt details li { margin: 4px 0; line-height: 1.5; }
+.bt .pro h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: var(--cds-gap-md) 0 var(--cds-gap-xs); }
+.bt .pro td.lose { color: var(--color-fg-muted); }
+.bt .pro .big2 { font-family: var(--font-anthropic-serif); font-size: var(--cds-font-size-heading); font-variant-numeric: lining-nums tabular-nums; }
+.bt .pro ul { margin: var(--cds-gap-xs) 0; padding-left: 1.2em; font-size: var(--cds-font-size-caption); line-height: 1.6; }
+.bt .pro .mtbl td:first-child, .bt .pro .mtbl th:first-child { white-space: normal; min-width: 7em; }
+.bt .pro .mtbl td, .bt .pro .mtbl th { white-space: normal; text-align: left; }
 </style>
 
 <div class="bt">
@@ -189,6 +195,75 @@ window.__DATA = {"strategies": [{"id": "0050|S1", "asset": "0050", "strategy": "
     <p class="muted">2003/07–2026/11，每月 281 次；負值代表比當月均價便宜。橫軸為每月幾號，遇休市順延到下一個交易日。QQQ 以美元計。</p>
     <div class="chart dom" data-draw="dom" data-source="dom"></div>
     <p class="muted">兩檔差距都在 ±0.5% 內（期末市值最多差 0050 0.44%、QQQ 0.59%），遠小於一個月內正常的價格波動，看不出「發薪日比較貴」，也沒有哪一天固定比較好。</p>
+  </section>
+
+  <section class="card pro" id="pro-card" data-embeddable>
+    <h2>專業經理人能長期贏過大盤嗎？</h2>
+    <p class="muted">時間拉得越長，能贏的越少。以下是公開統計與自行計算的結果。</p>
+
+    <h3>美國大型股主動基金：輸給 S&amp;P 500 的比例（SPIVA，至 2025/12）</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>期間</th><th>輸給大盤</th><th>贏大盤</th></tr></thead>
+      <tbody>
+        <tr><td>1 年</td><td>78.8%</td><td>21.2%</td></tr>
+        <tr><td>3 年</td><td>66.8%</td><td>33.2%</td></tr>
+        <tr><td>5 年</td><td>89.0%</td><td>11.0%</td></tr>
+        <tr><td>10 年</td><td>85.6%</td><td>14.4%</td></tr>
+        <tr><td>15 年</td><td>89.9%</td><td>10.1%</td></tr>
+        <tr><td>20 年</td><td><b>92.9%</b></td><td><b>7.1%</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">已把期間內清算、合併的基金算進去；撐滿 20 年的美國大型股基金只有約 3 成。</p>
+
+    <h3>Morningstar：活下來又贏過同類指數基金的比例（含主動式 ETF，至 2025/6）</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>類別</th><th>10 年</th><th>20 年</th></tr></thead>
+      <tbody>
+        <tr><td>美國大型混合（最接近 S&amp;P 500）</td><td>5.8%</td><td>7.1%</td></tr>
+        <tr><td>美國大型成長</td><td>2.8%</td><td><b>0.9%</b></td></tr>
+        <tr><td>美國大型價值</td><td>16.3%</td><td>10.3%</td></tr>
+        <tr><td>全部類別合計</td><td>21%</td><td>—</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">費用最低的兩成基金 10 年勝率 27%，最貴的兩成只有 15%。</p>
+
+    <h3>台灣國內主動股票基金：自行計算（MoneyDJ 公會含息報酬，至 2026/11/30，約 140 檔）</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>期間</th><th>贏 0050</th><th>贏元大加權指數基金</th></tr></thead>
+      <tbody>
+        <tr><td>1 年</td><td>21.7%（30/138）</td><td>40.6%</td></tr>
+        <tr><td>3 年</td><td><b>8.8%</b>（12/136）</td><td>60.3%</td></tr>
+        <tr><td>5 年</td><td>18.8%（24/128）</td><td>51.6%</td></tr>
+        <tr><td>10 年</td><td>41.4%（48/116）</td><td>73.3%</td></tr>
+      </tbody>
+    </table></div>
+    <ul>
+      <li>只算到現在還存在的基金，十年內清算、合併的不在名單上，所以比例偏高。</li>
+      <li>基準差很多：這十年 0050（台積電權重高）含息 +639%，追蹤全市場的加權指數基金 +494%。</li>
+      <li>很多報導說「台股基金九成打敗大盤」，比的是不含股息的加權指數，等於大盤每年少算 3～4% 股息。</li>
+      <li>台灣主動式 ETF 2025 年才開始發行：有 6 個月資料的 18 檔全部輸給 0050（0050 −5.6%，它們 −10% 到 −31%），時間太短還不能下結論。</li>
+    </ul>
+
+    <h3>對沖基金、量化基金</h3>
+    <ul>
+      <li>找不到「幾成個別對沖基金長期贏大盤」的可靠統計（多數不公開績效）。</li>
+      <li>巴菲特十年賭局（2008–2017）：S&amp;P 500 指數基金年化 8.5%，五組對沖基金組合最好 6.5%、最差 0.3%。</li>
+      <li>HFRI 對沖基金綜合指數近 5 年年化約 7%，S&amp;P 500 約 14%（二手資料）。</li>
+      <li>量化：文藝復興 Medallion 扣費後年化約 39%，但只對自家員工開放；對外募資的 RIEF 在舊報導中年化 8.05%，輸給同期 S&amp;P 500 的 9.6%。</li>
+    </ul>
+
+    <h3>歷史名人經理人</h3>
+    <div class="tblwrap"><table class="mtbl">
+      <thead><tr><th>經理人</th><th>結果</th></tr></thead>
+      <tbody>
+        <tr><td>巴菲特（波克夏）</td><td>1965–2025 年化 19.7%，S&amp;P 500 10.5%；但近 10～20 年與大盤差不多。</td></tr>
+        <tr><td>彼得林區（麥哲倫）</td><td>1977–1990 年化約 29%，只操盤 13 年就退休。</td></tr>
+        <tr><td>Bill Miller（美盛價值信託）</td><td>連續 15 年（1991–2005）贏大盤，2008 年單年 −55%；2006 至 2011/10 累積 −36%，同期大盤 +13%。</td></tr>
+        <tr><td>Cathie Wood（ARKK）</td><td>2014 成立至今年化約 13.8%，S&amp;P 500 13.6%，打平，但中間最大跌幅 81%。</td></tr>
+        <tr><td>43 位名人的 13F 持股</td><td>只有 10 位十年贏 S&amp;P 500，中位數每年落後 2 個百分點；3、5、10 年都贏的只有 Druckenmiller、Tepper。</td></tr>
+      </tbody>
+    </table></div>
+    <p class="muted">13F 是名人申報的美股持股，不等於基金實際報酬。資料：S&amp;P SPIVA U.S. Year-End 2025、Morningstar Active/Passive Barometer Midyear 2025、MoneyDJ 公會基金報酬、Berkshire 股東信（經 CNBC、Portlens 轉引）、Talval、Institutional Investor、Fortune、Motley Fool。</p>
   </section>
 
   <section class="card" id="members-card" data-embeddable>
