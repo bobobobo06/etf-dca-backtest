@@ -36,7 +36,13 @@ b,strong{font-weight:700}
 :focus-visible{outline:2px solid var(--a);outline-offset:2px}
 
 /* 分頁：小方塊是那一頁的顏色 */
-.tabs{display:flex;gap:44px;padding:0 var(--side)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:0 var(--side)}
+.tabs{display:flex;gap:44px}
+/* 右上角深淺色：淺色時是月亮、深色時是太陽 */
+.theme{flex:none;width:44px;height:44px;margin-right:-11px;padding:11px;border:0;background:none;color:var(--mute);cursor:pointer}
+.theme:hover{background:none;color:var(--ink)}
+.theme svg{display:block;width:22px;height:22px;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.theme .moon{stroke:light-dark(currentColor,transparent)}.theme .sun{stroke:light-dark(transparent,currentColor)}
 .tabs a{display:flex;align-items:center;gap:.55em;min-height:58px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;border-top:3px solid transparent}
 .tabs a::before{content:"";width:10px;height:10px;background:var(--ta);flex:none}
 .tabs a:hover{color:var(--ink)}
@@ -130,7 +136,7 @@ summary::marker{color:var(--line2)}
 }
 @media(max-width:700px){
   body{font-size:16px;line-height:1.7}
-  .tabs{gap:0}
+  .tabs{gap:0;flex:1}
   .tabs a{flex:1;justify-content:center;min-height:50px;gap:.4em}
   .tabs a::before{width:8px;height:8px}
   .hb{gap:14px;--h:16px}
