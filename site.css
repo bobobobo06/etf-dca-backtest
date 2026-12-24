@@ -1,0 +1,151 @@
+/* 三個分頁共用。
+   全站低飽和；同一檔在每一頁都同色；灰色＝自己投入的錢；每頁的淡底色和按鈕色各一種 */
+:root{color-scheme:light dark;
+  --side:max(20px,50% - 600px);
+  --text:"PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei",system-ui,sans-serif;
+  --head:"Noto Sans TC","PingFang TC","Microsoft JhengHei UI","Microsoft JhengHei",sans-serif;
+  --bg:light-dark(#ffffff,#1c1e20);--ink:light-dark(#2e3236,#e3e5e7);--mute:light-dark(#656b71,#a4aab0);
+  --line:light-dark(#d9dcdf,#3b3f43);--line2:light-dark(#a3a9af,#646a70);--grid:light-dark(#eaecee,#2b2e31);--empty:light-dark(#e1e4e6,#3a3e42);
+  --own:light-dark(#a9b0b6,#737a81);--px:light-dark(#979da3,#858b91);
+  --g-dca:light-dark(#f3f4f4,#24272a);--g-tw:light-dark(#f7f2f0,#2a2523);--g-us:light-dark(#eff3f6,#20272d);
+  --a-dca:light-dark(#646c74,#a7afb6);--a-tw:light-dark(#a25951,#c98a80);--a-us:light-dark(#4d658c,#8fa8cc);
+  --c-0050:light-dark(#d19563,#e4b284);--c-2330:light-dark(#9f6066,#be707c);
+  --c-qqq:light-dark(#3b5680,#6985bc);--c-voo:light-dark(#67a5bb,#a9d5ee);
+  --c-taiex:light-dark(#a25951,#bf7c6e);--c-tw50:light-dark(#5f8c91,#bae0e0);
+  /* 台灣習慣：紅漲綠跌 */
+  --up:light-dark(#b0483f,#dd8a80);--down:light-dark(#3a7a55,#7dba95)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+.p-dca{--g:var(--g-dca);--a:var(--a-dca)}.p-tw{--g:var(--g-tw);--a:var(--a-tw)}.p-us{--g:var(--g-us);--a:var(--a-us)}
+.t-dca{--t:var(--g-dca);--ta:var(--a-dca)}.t-tw{--t:var(--g-tw);--ta:var(--a-tw)}.t-us{--t:var(--g-us);--ta:var(--a-us)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.75 var(--text);overflow-x:clip}
+h1,h2{font-family:var(--head);font-weight:700;margin:0}
+h1{font-size:clamp(26px,3.3vw,42px);line-height:1.4;text-wrap:balance}
+h2{font-size:clamp(22px,2.1vw,26px);line-height:1.45}
+h3{font-size:17px;line-height:1.55;font-weight:700;margin:0}
+p{margin:0;text-wrap:pretty}
+a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px;text-decoration-color:var(--line2)}
+a:hover{text-decoration-color:currentcolor}
+ul{margin:0;padding-left:1.15em}
+li{text-wrap:pretty}
+b,strong{font-weight:700}
+.nb,.ib{white-space:nowrap}.ib{display:inline-block;white-space:pre}
+.note{font-size:15px;line-height:1.7;color:var(--mute)}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+
+/* 分頁：小方塊是那一頁的顏色 */
+.tabs{display:flex;gap:44px;padding:0 var(--side)}
+.tabs a{display:flex;align-items:center;gap:.55em;min-height:58px;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent;border-top:3px solid transparent}
+.tabs a::before{content:"";width:10px;height:10px;background:var(--ta);flex:none}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:var(--ta)}
+
+/* 頁首：標題、一句話、長條圖 */
+.hero{background:var(--g);padding:clamp(26px,3.6vw,48px) var(--side) clamp(28px,3.4vw,44px)}
+.hero h1+p{margin-top:10px;max-width:58em}
+.hero .hb{margin-top:clamp(22px,2.6vw,34px)}
+.unit{display:flex;flex-wrap:wrap;gap:2px 24px;margin-top:22px;font-size:15px;color:var(--mute)}
+.unit span{display:inline-flex;align-items:center;gap:8px}
+.unit i{width:13px;height:13px;flex:none}
+
+/* 橫條：名稱｜長條｜數字。--f 是長度比例，--val 是預留給數字的寬度，數字不會被切到 */
+.hb{--h:22px;display:grid;gap:13px}
+.hb .row{display:flex;align-items:center}
+.hb .row:not(.mix)+.mix{margin-top:14px}
+.hb .row>span{flex:none;width:var(--lab);padding-right:16px;line-height:1.4}
+.hb .tk{flex:none;display:flex;gap:2px;height:var(--h);width:calc((100% - var(--lab) - var(--val))*var(--f))}
+.hb .tk i{min-width:2px}
+.hb .row>b{margin-left:12px;white-space:nowrap;font-size:18px;line-height:1.4;font-variant-numeric:tabular-nums}
+.hb small{font-weight:400;font-size:15px;color:var(--mute);margin-left:6px}
+.hb h3{margin-top:18px}.hb h3:first-child{margin-top:0}
+.hb h3 small{margin-left:8px}
+/* 疊放：名稱和數字一行，長條在下面 */
+.hb.stack{gap:20px}
+.hb.stack .row{display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:baseline}
+.hb.stack .row>span{width:auto;padding:0}
+.hb.stack .row>b{margin:0}
+.hb.stack .tk{grid-row:2;grid-column:1/-1;width:calc(100%*var(--f))}
+
+.cells{display:block;width:calc(var(--w)*var(--c));height:calc(var(--r)*var(--c));shape-rendering:crispEdges}
+.cells path{fill:none;stroke:var(--bg);stroke-width:2px;vector-effect:non-scaling-stroke}
+
+main{padding:0 var(--side)}
+section,details.more{scroll-margin-top:12px}
+
+/* 內容區塊：左邊是文字，右邊是圖表 */
+.sec{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);grid-template-rows:auto 1fr;gap:20px 60px;padding:36px 0 72px;border-top:1px solid var(--line)}
+.sec>.say{grid-column:1}
+.sec>.show{grid-column:2;grid-row:1/3}
+.sec>.aside{grid-column:1;align-self:start}
+.say p{margin-top:10px}
+.aside{display:grid;gap:12px}
+.aside,.aside ul{font-size:15px;line-height:1.75;color:var(--mute)}
+.aside b{color:var(--ink)}
+.aside ul,.show ul{display:grid;gap:8px}
+.show>*+*{margin-top:18px}
+.show>h3{margin-top:48px}
+.show>h3+*{margin-top:10px}
+.sec.full{display:block}
+.sec.full>*+*{margin-top:16px}
+.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px}
+
+/* 按鈕：相連成一排 */
+button{font:inherit;font-size:16px;line-height:1.4;min-height:40px;min-width:42px;border:1px solid var(--line);background:var(--bg);color:inherit;padding:6px 14px;border-radius:0;cursor:pointer}
+button:hover{background:var(--g)}
+button.on{background:color-mix(in srgb,var(--a) 17%,var(--bg));border-color:var(--a);position:relative}
+.bar{display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center}
+.grp,.seg{display:flex;flex-wrap:wrap;align-items:center}
+.grp button,.seg button{margin:0 -1px -1px 0}
+.grp>span{margin-right:10px;font-size:15px;color:var(--mute)}
+
+/* 表格 */
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
+td,th{border-bottom:1px solid var(--line);padding:9px 10px;text-align:right;white-space:nowrap}
+th{font-weight:400;font-size:15px;color:var(--mute);border-bottom-color:var(--line2);vertical-align:bottom}
+td:first-child,th:first-child{text-align:left;padding-left:0}
+td:last-child,th:last-child{padding-right:0}
+.sw{display:inline-block;width:13px;height:13px;vertical-align:-1px;flex:none}
+
+/* 連到其他分頁：小方塊是那一頁的顏色 */
+.go{display:flex;flex-wrap:wrap;gap:8px 28px;font-size:16px}
+.go a::before{content:"";display:inline-block;width:10px;height:10px;background:var(--ta);margin-right:.5em}
+.next{display:grid;grid-template-columns:1fr 1fr}
+.next a{background:var(--t);padding:30px 28px 34px;text-decoration:none}
+.next a:first-child{padding-left:max(20px,100% - 600px)}
+.next b{display:flex;align-items:center;gap:.5em;font:700 clamp(20px,2.1vw,26px)/1.5 var(--head)}
+.next b::before{content:"";width:12px;height:12px;background:var(--ta);flex:none}
+.next span{display:block;margin-top:4px;max-width:27em;color:var(--mute);font-size:16px}
+.next a:hover b{text-decoration:underline;text-decoration-thickness:1px}
+footer{padding:22px var(--side) 40px;font-size:14px;line-height:1.8;color:var(--mute)}
+
+details>summary{cursor:pointer}
+summary::marker{color:var(--line2)}
+
+@media(max-width:1099px){
+  .sec{grid-template-columns:minmax(0,1fr);grid-template-rows:none;gap:18px;padding:26px 0 48px}
+  .sec>*{grid-column:1!important;grid-row:auto!important}
+}
+@media(max-width:700px){
+  body{font-size:16px;line-height:1.7}
+  .tabs{gap:0}
+  .tabs a{flex:1;justify-content:center;min-height:50px;gap:.4em}
+  .tabs a::before{width:8px;height:8px}
+  .hb{gap:14px;--h:16px}
+  .hb .row{display:grid;grid-template-columns:1fr auto;gap:3px 12px;align-items:baseline}
+  .hb .row>span{width:auto;padding:0}
+  .hb .row>b{margin:0;font-size:17px}
+  .hb .tk{grid-row:2;grid-column:1/-1;width:calc(100%*var(--f))}
+  .hb small{font-size:14px}
+  .unit{margin-top:18px}
+  .cells path{stroke-width:1.5px}
+  .show>h3{margin-top:36px}
+  table{font-size:15px}
+  td,th{padding:8px 6px}
+  th{font-size:14px}
+  .next a,.next a:first-child{padding:20px 16px 24px 20px}
+  .next span{font-size:15px;line-height:1.6}
+  .topline{display:block}.topline>*+*{margin-top:12px}
+}

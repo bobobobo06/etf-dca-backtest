@@ -1,0 +1,81 @@
+/* 台股含息、美股含息兩頁用到的樣式；共用的在 site.css */
+:root{--est:light-dark(#f6f7f7,#222527);--fill:light-dark(rgba(80,90,100,.14),rgba(255,255,255,.14))}
+#plot{padding-top:32px;border-top:0}
+#optBtn{display:none}
+#rinfo{font-size:16px;color:var(--mute);font-variant-numeric:tabular-nums;min-height:28px}
+#rinfo b{color:var(--ink)}
+#rinfo>span{display:inline-block;margin-right:22px}
+#pairnote:empty{display:none}
+#pairnote,#hint{margin-top:4px}
+#chart{width:100%;height:min(600px,70vh);min-height:420px}
+#load{padding:80px 0;text-align:center;color:var(--mute)}
+
+/* 最新收盤 */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));border-top:1px solid var(--line);margin-bottom:72px}
+.tile{padding:14px 20px 0 0}
+.tile+.tile{border-left:1px solid var(--line);padding-left:20px}
+.tile .name{display:flex;align-items:center;gap:8px;font-size:16px}
+.tile .val{font-weight:700;font-size:20px;line-height:1.5;font-variant-numeric:tabular-nums}
+.chg{font-size:16px;font-weight:400;margin-left:12px;white-space:nowrap}
+.tile .meta{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+.sw.dash{height:4px;vertical-align:4px;background:repeating-linear-gradient(90deg,var(--px) 0 5px,transparent 5px 8px)!important}
+.pos{color:var(--up)}.neg{color:var(--down)}
+.win{font-weight:700}
+.est td:first-child::after{content:" 估";color:var(--mute);font-size:14px}
+#rl .zero{background:color-mix(in srgb,var(--a) 13%,var(--bg))}
+#rl td:first-child{font-weight:700}
+#ytab td,#ytab th{padding-top:5px;padding-bottom:5px}
+#yld{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:10px 16px;font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
+#yld b{display:block;font-weight:400;font-size:16px;color:var(--ink)}
+
+/* 全期間／排除五年／最近五年 */
+#x5{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px}
+.per h3 small{display:block;font-weight:400;font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+.per .row{margin-top:12px}
+.per .row>span{display:flex;justify-content:space-between;align-items:baseline;font-size:16px;line-height:1.5}
+.per .row i{display:block;height:12px;margin:3px 0}
+.per .row b{font-size:18px;font-variant-numeric:tabular-nums}
+.per .row small{font-size:14px;color:var(--mute);font-variant-numeric:tabular-nums}
+
+details.more{border-top:1px solid var(--line)}
+details.more>summary{font:700 20px/1.5 var(--head);padding:18px 0}
+details.more>summary span{font:400 16px/1.5 var(--text);color:var(--mute);margin-left:.6em}
+
+@media(max-width:899px){
+  #x5{grid-template-columns:1fr}
+  .tiles{margin-bottom:48px}
+}
+@media(max-width:700px){
+  #plot{padding-top:18px}
+  /* 兩排剛好放完，不用左右滑 */
+  #zoom{flex:1 0 100%;display:grid;grid-template-columns:repeat(5,1fr)}
+  #zoom>span{display:none}
+  #zoom button{padding:6px 2px}
+  #zoom .w2{grid-column:span 2}
+  #optBtn{display:block}
+  .bar{gap:12px}
+  .opts{display:none;flex:1 0 100%}
+  .opts.open{display:grid;gap:12px;justify-items:start}
+  .opts .grp>span{flex:1 0 100%;margin-bottom:4px}
+  #rinfo{font-size:15px;line-height:1.6}
+  #rinfo>span{display:block;margin:0}
+  #chart{height:min(440px,58vh);min-height:350px}
+  .tiles{grid-template-columns:1fr}
+  .tile,.tile+.tile{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:9px 0;border:0;border-bottom:1px solid var(--line)}
+  .tile .name{font-size:15px}
+  .tile .val{font-size:16px;white-space:nowrap}
+  .tile .chg{font-size:15px;margin-left:8px}
+  .tile .meta,.tile .long,.tile .amt{display:none}
+  #rl .opt{display:none}
+  #rl,#ytab{font-size:14px}
+  #rl th,#ytab th,#rl th:first-child .nb,#ytab td:first-child{white-space:normal}
+  #rl th:first-child{width:2.6em}
+  #rl th,#rl td,#ytab th,#ytab td{padding-left:3px;padding-right:3px}
+  #rl th:first-child,#rl td:first-child,#ytab th:first-child,#ytab td:first-child{padding-left:0}
+  #rl th:last-child,#rl td:last-child,#ytab th:last-child,#ytab td:last-child{padding-right:0}
+  #rlp .row>b{white-space:normal;text-align:right}
+  #rlp small{display:block;margin:0}
+  details.more>summary span{display:block;margin:2px 0 0 1.1em}
+}
+@media(max-width:345px){#rl,#ytab{font-size:12.5px}#rl th .nb{white-space:normal}}

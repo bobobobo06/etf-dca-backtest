@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美股含息報酬：S&amp;P 500、那斯達克100，1986 年至今</title>
+<meta name="description" content="S&amp;P 500 與那斯達克100 的每日含息走勢（股息再投入），2000 年高點買進的回本時間、持有 1 到 30 年的賠錢比例和歷年報酬。">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="台股與美股長期投資">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:title" content="美股含息報酬：S&amp;P 500、那斯達克100，1986 年至今">
+<meta property="og:description" content="S&amp;P 500 與那斯達克100 的每日含息走勢（股息再投入），2000 年高點買進的回本時間、持有 1 到 30 年的賠錢比例和歷年報酬。">
+<meta property="og:url" content="https://bobobobo06.github.io/etf-dca-backtest/us.html">
+<meta property="og:image" content="https://bobobobo06.github.io/etf-dca-backtest/og-us.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23fff' d='M0 0h32v32H0z'/%3E%3Cpath fill='%23a9b0b6' d='M3 5h6v6H3zM3 13h6v6H3zM3 21h6v6H3z'/%3E%3Cpath fill='%23a25951' d='M10 5h19v6H10z'/%3E%3Cpath fill='%233b5680' d='M10 13h13v6H10z'/%3E%3Cpath fill='%23d19563' d='M10 21h9v6h-9z'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@700&amp;display=swap&amp;text=%20%25%26%2C.0123456789PS%E2%80%93%E2%88%92%E3%80%81%E4%B9%85%E4%BA%86%E4%BA%94%E4%BA%BA%E4%BB%A5%E4%BC%B0%E4%BD%8D%E4%BE%86%E4%BE%8B%E5%80%8D%E5%84%84%E5%85%83%E5%85%AD%E5%86%8D%E5%88%86%E5%89%8D%E5%8B%A2%E5%8F%B0%E5%90%AB%E5%92%8C%E5%9B%9E%E5%9C%A8%E5%A0%B1%E5%A4%9A%E5%A7%8B%E5%AE%9A%E5%B0%88%E5%B0%91%E5%B9%B4%E5%B9%BE%E5%BE%8C%E5%BE%9E%E6%80%8E%E6%81%AF%E6%88%90%E6%8C%81%E6%8E%92%E6%8F%9B%E6%94%BE%E6%95%B8%E6%96%99%E6%97%A5%E6%98%AF%E6%9B%B4%E6%9C%80%E6%9C%88%E6%9C%89%E6%9C%9F%E6%9C%AC%E6%A5%AD%E6%AA%94%E6%AD%B7%E6%AF%8F%E6%AF%94%E6%B3%95%E6%BA%90%E7%8F%BE%E7%90%86%E7%94%A2%E7%9A%84%E7%A8%AE%E7%AD%89%E7%AE%97%E7%B6%93%E7%BE%8E%E8%82%A1%E8%88%87%E8%90%AC%E8%99%9F%E8%A8%AD%E8%B2%B7%E8%B3%87%E8%B3%A0%E8%B5%B0%E8%B8%A9%E8%BC%83%E8%BF%91%E9%85%AC%E9%8C%A2%E9%95%B7%E9%96%8B%E9%99%A4%E9%A1%8D%E9%AB%98%E9%BA%BC%E9%BB%9E%EF%BC%8B%EF%BC%8C%EF%BD%9E">
+<link rel="stylesheet" href="site.css?v=3">
+<link rel="stylesheet" href="app.css?v=6">
+</head>
+<body class="p-us">
+<nav class="tabs" aria-label="網站分頁"><a class="t-dca" href="./">定期定額</a><a class="t-tw" href="tw.html">台股含息</a><a class="t-us" href="us.html" aria-current="page">美股含息</a></nav>
+<header class="hero">
+  <h1>1986 年放 1 萬美元買 S&amp;P 500，<span class="nb">現在是 69 萬</span></h1>
+  <p>40 年來一直抱著、股息再投入。同一天買那斯達克100，現在是 230 萬美元。</p>
+<div class="hb" style="--lab:11.4em;--val:11em;--h:26px">
+<div class="row" style="--f:0.1282"><span>S&amp;P 500 只看指數</span><div class="tk"><i style="flex:1 0 0;background:var(--own)"></i><i style="flex:28.54 0 0;background:color-mix(in srgb,var(--c-voo) 42%,var(--g))"></i></div><b>30 萬<small>年化 8.83%</small></b></div>
+<div class="row" style="--f:0.2990"><span>S&amp;P 500 算進股息</span><div class="tk"><i style="flex:1 0 0;background:var(--own)"></i><i style="flex:28.54 0 0;background:color-mix(in srgb,var(--c-voo) 42%,var(--g))"></i><i style="flex:39.36 0 0;background:var(--c-voo)"></i></div><b>69 萬<small>年化 11.16%</small></b></div>
+<div class="row" style="--f:0.8403"><span>那斯達克100 只看指數</span><div class="tk"><i style="flex:1 0 0;background:var(--own)"></i><i style="flex:192.6 0 0;background:color-mix(in srgb,var(--c-qqq) 42%,var(--g))"></i></div><b>194 萬<small>年化 14.07%</small></b></div>
+<div class="row" style="--f:1.0000"><span>那斯達克100 算進股息</span><div class="tk"><i style="flex:1 0 0;background:var(--own)"></i><i style="flex:192.6 0 0;background:color-mix(in srgb,var(--c-qqq) 42%,var(--g))"></i><i style="flex:36.81 0 0;background:var(--c-qqq)"></i></div><b>230 萬<small>年化 14.57%</small></b></div>
+</div>
+  <p class="unit"><span><i style="background:var(--own)"></i>當時投入的 1 萬美元</span><span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--c-voo) 42%,var(--g)) 50%,color-mix(in srgb,var(--c-qqq) 42%,var(--g)) 0)"></i>股價漲的</span><span><i style="background:linear-gradient(90deg,var(--c-voo) 50%,var(--c-qqq) 0)"></i>股息多賺的</span><span>1986-12-22 到 2026-12-21</span></p>
+</header>
+<main>
+  <section class="sec full" id="plot">
+    <div class="topline"><h2>每日走勢</h2>
+    <div class="bar">
+      <div class="grp" id="zoom"><span>區間</span>
+        <button data-r="6m">半年</button><button data-r="ytd">今年</button><button data-r="1y">1 年</button><button data-r="3y">3 年</button><button data-r="5y">5 年</button><button data-r="10y">10 年</button><button data-r="20y">20 年</button><button data-r="peak" class="w2">2000 高點起</button><button data-r="all">全部</button>
+      </div>
+      <button id="optBtn" aria-expanded="false" aria-controls="opts">圖表設定</button>
+      <div class="bar opts" id="opts">
+        <div class="grp" id="pxg"><span>含息和不含息</span><button data-x="">關</button></div>
+        <div class="grp" id="mode"><span>顯示</span><button data-m="mult">漲成幾倍</button><button data-m="level">指數點數</button></div>
+        <div class="grp" id="scale"><span>Y 軸</span><button data-s="log">對數</button><button data-s="linear">線性</button></div>
+      </div>
+    </div></div>
+    <div><div id="rinfo"></div><div id="pairnote" class="note"></div></div>
+    <div id="chart"><div id="load">載入資料中…</div></div>
+    <div id="hint" class="note"></div>
+  </section>
+  <div class="tiles" id="tiles" role="group" aria-label="最新收盤"></div>
+
+  <section class="sec" id="peak">
+    <div class="say"><h2>買在最高點，多久回本</h2>
+      <p>從 2000 年 3 月網路泡沫的最高點開始買。美股配息少，算進股息早 0.4～1.2 年回本；改成每月買，S&amp;P 500 早 1.5 年，那斯達克100 早 6.9 年。</p></div>
+    <div class="show">
+<div class="hb" style="--lab:10.4em;--val:10.8em">
+<h3>S&amp;P 500 <small>2000 年 3 月 24 日起</small></h3>
+<div class="row" style="--f:0.7782"><span>一次買進，只看指數</span><div class="tk"><i style="flex:12.95 0 0;background:color-mix(in srgb,var(--c-voo) 42%,var(--bg))"></i></div><b>12.9 年<small>2013 年回本</small></b></div>
+<div class="row" style="--f:0.7056"><span>一次買進，算進股息</span><div class="tk"><i style="flex:11.74 0 0;background:var(--c-voo)"></i></div><b>11.7 年<small>2011 年回本</small></b></div>
+<div class="row" style="--f:0.6182"><span>每月買，算進股息</span><div class="tk"><i style="flex:10.29 0 0;background:var(--c-voo)"></i></div><b>10.3 年<small>2010 年回本</small></b></div>
+<h3>那斯達克100 <small>2000 年 3 月 27 日起</small></h3>
+<div class="row" style="--f:1.0000"><span>一次買進，只看指數</span><div class="tk"><i style="flex:16.64 0 0;background:color-mix(in srgb,var(--c-qqq) 42%,var(--bg))"></i></div><b>16.6 年<small>2016 年回本</small></b></div>
+<div class="row" style="--f:0.9770"><span>一次買進，算進股息</span><div class="tk"><i style="flex:16.25 0 0;background:var(--c-qqq)"></i></div><b>16.3 年<small>2016 年回本</small></b></div>
+<div class="row" style="--f:0.5598"><span>每月買，算進股息</span><div class="tk"><i style="flex:9.314 0 0;background:var(--c-qqq)"></i></div><b>9.3 年<small>2009 年回本</small></b></div>
+</div>
+      <p class="go"><a class="t-tw" href="tw.html#peak">台股含息：買在 1990 年最高點</a><a class="t-dca" href="./#bubble-card">定期定額：QQQ 從 1999 年開始每月買</a></p>
+    </div>
+    <div class="aside" id="key"></div>
+  </section>
+
+  <section class="sec" id="hold">
+    <div class="say"><h2>持有年數和賠錢比例</h2>
+      <p>把每一個交易日都當成一次買進日，看持有幾年後，含息報酬是負的比例。</p></div>
+    <div class="show">
+      <div class="scroll"><table id="rl"></table></div>
+      <h3>買進後等最久才回本的一次</h3>
+      <div class="hb stack" id="rlp"></div>
+    </div>
+    <div class="aside">
+      <p>只計算到期日落在資料範圍內的買進日，所以持有越久，可統計的買進日越少，而且彼此重疊（持有 30 年只有 1986–1996 年買進的樣本）。</p>
+      <p>這是名目報酬，沒有扣除通膨、稅、手續費與匯率。過去的表現不代表未來：日本日經指數 1989 年底的高點，一直到 2024 年才突破。</p>
+    </div>
+  </section>
+
+  <details class="more">
+    <summary>更多資料<span>歷年報酬、排除最近五年</span></summary>
+    <section class="sec">
+      <div class="say"><h2>歷年含息報酬</h2></div>
+      <div class="show"><div class="scroll"><table id="ytab"></table></div></div>
+      <div class="aside"><p>每年最後一個交易日對前一年最後一個交易日的報酬。粗體為當年表現較好的一方，「估」為含估算的年度。</p></div>
+    </section>
+    <section class="sec">
+      <div class="say"><h2>排除最近五年</h2><p id="x5p"></p></div>
+      <div class="show"><div id="x5"></div></div>
+      <div class="aside"><p>大字是年化報酬（CAGR），小字是累積報酬；「最近五年」會隨資料更新自動往後推。</p>
+        <p>實際買 SPY、QQQ 等 ETF，每年還會再少約 0.1–0.2% 的管理費；台灣投資人的美股配息另被預扣 30% 稅。</p>
+        <p>這裡是一次買進、以美元計的年化，<a href="./">定期定額</a>那頁是每月分批買、以台幣計，所以兩邊的年化不一樣。</p></div>
+    </section>
+  </details>
+</main>
+<nav class="next" aria-label="其他分頁"><a class="t-dca" href="./"><b>定期定額</b><span>每月 1 萬買 0050、台積電、QQQ、VOO，2003 年到現在各變多少。</span></a><a class="t-tw" href="tw.html"><b>台股含息</b><span>加權、台灣50、0050 從 1990 年到現在的走勢，股息算進去差多少。</span></a></nav>
+<footer>
+  資料更新至 <span id="asof"></span>。來源：Yahoo Finance 的 <a href="https://finance.yahoo.com/quote/%5ESP500TR/history/">S&amp;P 500 含息指數（^SP500TR）</a>、<a href="https://finance.yahoo.com/quote/%5EGSPC/history/">S&amp;P 500（^GSPC）</a>、<a href="https://finance.yahoo.com/quote/%5ENDX/history/">那斯達克100（^NDX）</a>每日收盤，以及 <a href="https://finance.yahoo.com/quote/QQQ/history/">QQQ 配息紀錄</a>。僅供參考，不構成投資建議。
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.5.1/dist/echarts.min.js"></script>
+<script src="data-us.js"></script>
+<script src="app.js?v=5"></script>
+<script>
+start({
+  data: window.US_DATA, key: "us-tr-chart-v3", range: "all",
+  S: [
+    { key: "spx", short: "S&P 500", color: "--c-voo" },
+    { key: "ndx", short: "那斯達克100", color: "--c-qqq" },
+  ],
+  PX: [
+    { of: "spx", key: "spxPx", short: "S&P 500（不含息）", btn: "S&P 500" },
+    { of: "ndx", key: "ndxPx", short: "那斯達克100（不含息）", btn: "那斯達克100" },
+  ],
+  // 網路泡沫時的 S&P 500 收盤最高點
+  peak: ({ PX }) => PX[0].pts.filter(p => yearOf(p[0]) < 2003).reduce((a, b) => b[1] > a[1] ? b : a)[0],
+  page(ctx) {
+    const { D, S, PX, minT, maxT } = ctx, yrs = Math.round((maxT - minT) / YEAR);
+    const grow = p => p.at(-1)[1] / p[0][1];
+
+    $("tiles").innerHTML = S.map(s => {
+      const [[, p], [t, v]] = parsePts(D[s.key + "Close"]), ch = v - p;
+      return `<div class="tile"><div class="name">${swatch(s)}<span>${esc(s.short)}<span class="long"> 指數（不含息）</span></span></div>
+        <div class="val">${fmt(v)}<span class="chg" style="color:var(${ch >= 0 ? "--up" : "--down"})">${ch >= 0 ? "▲" : "▼"} <span class="amt">${fmt(Math.abs(ch))} </span>${sgn(ch / p * 100)}</span></div>
+        <div class="meta">${fmtDate(t)}，前值 ${fmt(p)}</div></div>`;
+    }).join("");
+
+    const [a, b] = S.map((s, i) => ({ mT: grow(s.pts), mP: grow(PX[i].pts), gT: cagr(s.pts[0], s.pts.at(-1)), gP: cagr(PX[i].pts[0], PX[i].pts.at(-1)) }));
+    $("key").innerHTML = `<p><b>回本</b>指的是那之後每天收盤都高於成本，不計稅費、通膨與匯率。</p>
+      <p>美股的股息比台股少：${yearOf(minT)} 年以來，平均每年替 S&amp;P 500 多貢獻 <b>${fmt(a.gT - a.gP, 1)}</b> 個百分點、那斯達克100 <b>${fmt(b.gT - b.gP, 1)}</b>。複利 ${yrs} 年下來，S&amp;P 500 含息是不含息的 <b>${fmt(a.mT / a.mP, 1)} 倍</b>。</p>
+      <p>S&amp;P 500 在 1988 年以前的股息，以約 ${fmt(D.spYield, 1)}% 的殖利率估算；那斯達克100 的股息用 QQQ 實際配息換算，1999 年以前沒有計入，所以含息報酬略為低估。</p>`;
+
+    const Ns = [1, 3, 5, 10, 15, 20, 25, 30], res = rolling(ctx, Ns);
+    rollTable(ctx, res, Ns, true);
+    waits(ctx, res);
+
+    const { all, ex, last } = periods(ctx, minT);
+    $("x5p").innerHTML = `${fmtDate(minT)} 起的 ${yrs} 年，S&amp;P 500 含息年化 <b>${fmt(all[0].cg)}%</b>，那斯達克100 <b>${fmt(all[1].cg)}%</b>。` +
+      `最近五年分別是 ${fmt(last[0].cg)}% 和 ${fmt(last[1].cg)}%；排除這五年後，S&amp;P 500 是 <b>${fmt(ex[0].cg)}%</b>，那斯達克100 是 <b>${fmt(ex[1].cg)}%</b>。`;
+  },
+});
+</script>
+</body>
+</html>
